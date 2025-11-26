@@ -4,8 +4,8 @@ This project sets up real-time monitoring for a Node.js application using Promet
 
 ## Features
 - Collects CPU, memory, and application metrics
-- Custom metrics from Node.js app
-- Pre-configured Grafana dashboard
+- Custom metrics from Node.js application
+- Pre-configured Grafana dashboards
 - Kubernetes deployment with Prometheus and Grafana
 
 ## Project Structure
@@ -23,39 +23,34 @@ nodejs_monitoring/
 - Grafana
 
 ## Deployment Steps
-1. Clone this repo
-   ```bash
-   git clone git@github.com:Ravindra3609/NodeJs_Monitoring_Kubernetes.git
-   cd NodeJs_Monitoring_Kubernetes
 
-2. Deploy Prometheus and grafana
+1. Clone this repository
+git clone git@github.com:Ravindra3609/NodeJs_Monitoring_Kubernetes.git
+cd NodeJs_Monitoring_Kubernetes
 
-   kubectl apply -f k8s-manifests/
+2. Deploy Prometheus, Grafana, and the Node.js App
+kubectl apply -f k8s-manifests/
 
-3. Access Grafana
+3. Access Grafana Service
+kubectl get svc -n monitoring
 
-   kubectl get svc -n monitoring
+4. Open Grafana in Browser
+http://<NODE-IP>:<GRAFANA-NODEPORT>
 
-4. Open
+Default Login:
+Username: admin
+Password: admin
 
-http://<NODE-IP>:<GRAFANA-NODEPORT> browser.
+5. Configure Prometheus Datasource in Grafana
+Go to: Configuration → Data Sources → Add Data Source → Prometheus
 
-Default Grafana login: admin / admin
+Prometheus URL:
+http://prometheus-server.monitoring.svc.cluster.local
 
-in
+Set Access: Server
+Click Save & Test
 
-4. Configure Prometheus Datasource in Grafana
-
-URL:
-
-     http://prometheus-server.monitoring.svc.cluster.local
-
-Access: Server
-
-** Example Grafana Dashboard
-
-CPU Usage
-
-Memory Usage
-
-Node.js custom metrics
+## Example Grafana Dashboards
+- CPU Usage
+- Memory Usage
+- Node.js Custom Metrics (requests, latency, event loop lag)
